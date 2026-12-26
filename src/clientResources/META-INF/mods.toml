@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="kewen_armory"
+version="2.0.0"
+displayName="Kewen Arena · 战备室"
+authors="kewen"
+displayTest="IGNORE_ALL_VERSION"
+description='客户端扩展：团队竞技比分、队员战绩、枪械及兼容配件选择。保留已有的 FFA Client。'
+[[dependencies.kewen_armory]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.20,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.kewen_armory]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.kewen_armory]]
+modId="tacz"
+mandatory=true
+versionRange="[1.1.7,1.1.8)"
+ordering="AFTER"
+side="CLIENT"

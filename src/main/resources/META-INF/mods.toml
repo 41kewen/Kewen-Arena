@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="ffaserver"
+version="2.0.0-kewen"
+displayName="Kewen FFA Server"
+authors="kewen"
+displayTest="IGNORE_SERVER_VERSION"
+description='自用 TaCZ 竞技场：一命乱斗、50 分团队竞技、出生点和枪包管理。兼容 FFA Client 公共协议。'
+[[dependencies.ffaserver]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.20,)"
+ordering="NONE"
+side="SERVER"
+[[dependencies.ffaserver]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="SERVER"
+[[dependencies.ffaserver]]
+modId="ffaclient"
+mandatory=true
+versionRange="[1.3.1,1.3.2)"
+ordering="AFTER"
+side="SERVER"
+[[dependencies.ffaserver]]
+modId="tacz"
+mandatory=true
+versionRange="[1.1.7,1.1.8)"
+ordering="AFTER"
+side="SERVER"

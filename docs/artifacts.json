@@ -1,0 +1,10 @@
+{
+  "server": {
+    "file": "kewen-ffa-server.jar",
+    "sha256": "43853b5889370d4060d990388c4e9ae5bdd19b447ce5ecd187f3a921b4b7390b"
+  },
+  "client": {
+    "file": "kewen-armory-client-2.0.0.jar",
+    "sha256": "39280163a9d3a77dcdcfebbbf7340f8b14730ef0f640a6eb20356998a1ee5433"
+  }
+}

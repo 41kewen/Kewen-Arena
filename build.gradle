@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+version = '2.0.0'
+group = 'moe.kewen.ffa'
+base.archivesName = 'kewen-ffa-server'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft { mappings channel: 'official', version: '1.20.1' }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    // 仅编译引用公共协议；不把原作者代码混入自写核心。
+    compileOnly files(providers.gradleProperty('ffaProtocolJar').orElse('libs/ffaclient-1.3.1.jar'))
+    compileOnly files(providers.gradleProperty('taczJar').orElse('libs/tacz-1.20.1-1.1.7-hotfix2.jar'))
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+jar { exclude 'moe/kewen/armory/**' }
+tasks.register('clientJar', Jar) {
+    archiveBaseName = 'kewen-armory-client'
+    from(sourceSets.main.output) { include 'moe/kewen/armory/**', 'moe/kewen/protocol/**' }
+    from('src/clientResources')
+}
+reobf { clientJar {} }
+jar.finalizedBy('reobfJar')
+clientJar.finalizedBy('reobfClientJar')
+assemble.dependsOn(clientJar)
+
+test { useJUnitPlatform(); testLogging { events 'passed', 'skipped', 'failed' } }
